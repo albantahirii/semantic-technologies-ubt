@@ -1,4 +1,4 @@
-# ProgLang Knowledge Graph
+# ProgLang Knowledge Graph - Semantic Technologies
 
 RDF knowledge graph in Turtle modelling programming languages, their creators and
 institutions, parsed and serialised with rdflib. Semantic Technologies course, L2 RDF (UBT).
