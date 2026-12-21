@@ -1,0 +1,241 @@
+[
+  {
+    "@id": "http://example.org/cwi",
+    "@type": [
+      "http://schema.org/Organization"
+    ],
+    "http://schema.org/foundingDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+        "@value": "1946"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "nl",
+        "@value": "Centrum Wiskunde & Informatica"
+      },
+      {
+        "@language": "sq",
+        "@value": "Qendra Kombëtare e Kërkimit për Matematikë dhe Informatikë"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/guido_van_rossum",
+    "@type": [
+      "http://xmlns.com/foaf/0.1/Person"
+    ],
+    "http://schema.org/affiliation": [
+      {
+        "@id": "http://example.org/cwi"
+      }
+    ],
+    "http://schema.org/birthDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "1956-01-31"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/name": [
+      {
+        "@value": "Guido van Rossum"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bell_labs",
+    "@type": [
+      "http://schema.org/Organization"
+    ],
+    "http://schema.org/foundingDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+        "@value": "1925"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Bell Labs"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/sun_microsystems",
+    "@type": [
+      "http://schema.org/Organization"
+    ],
+    "http://schema.org/foundingDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+        "@value": "1982"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Sun Microsystems"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/dennis_ritchie",
+    "@type": [
+      "http://xmlns.com/foaf/0.1/Person"
+    ],
+    "http://schema.org/affiliation": [
+      {
+        "@id": "http://example.org/bell_labs"
+      }
+    ],
+    "http://schema.org/birthDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "1941-09-09"
+      }
+    ],
+    "http://schema.org/deathDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "2011-10-12"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/name": [
+      {
+        "@value": "Dennis Ritchie"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/c_language",
+    "@type": [
+      "http://schema.org/ComputerLanguage"
+    ],
+    "http://example.org/designedBy": [
+      {
+        "@id": "http://example.org/dennis_ritchie"
+      }
+    ],
+    "http://example.org/firstAppeared": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+        "@value": "1972"
+      }
+    ],
+    "http://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "General-purpose systems programming language"
+      },
+      {
+        "@language": "sq",
+        "@value": "Gjuhë programimi për sisteme, për qëllime të përgjithshme"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "C"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/python",
+    "@type": [
+      "http://schema.org/ComputerLanguage"
+    ],
+    "http://example.org/designedBy": [
+      {
+        "@id": "http://example.org/guido_van_rossum"
+      }
+    ],
+    "http://example.org/firstAppeared": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+        "@value": "1991"
+      }
+    ],
+    "http://example.org/influencedBy": [
+      {
+        "@id": "http://example.org/c_language"
+      }
+    ],
+    "http://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "High-level, general-purpose programming language"
+      },
+      {
+        "@language": "sq",
+        "@value": "Gjuhë programimi e nivelit të lartë, për qëllime të përgjithshme"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Python"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/java",
+    "@type": [
+      "http://schema.org/ComputerLanguage"
+    ],
+    "http://example.org/designedBy": [
+      {
+        "@id": "http://example.org/james_gosling"
+      }
+    ],
+    "http://example.org/firstAppeared": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#gYear",
+        "@value": "1995"
+      }
+    ],
+    "http://example.org/influencedBy": [
+      {
+        "@id": "http://example.org/c_language"
+      }
+    ],
+    "http://schema.org/description": [
+      {
+        "@language": "en",
+        "@value": "Object-oriented, class-based programming language"
+      },
+      {
+        "@language": "sq",
+        "@value": "Gjuhë programimi e orientuar në objekte"
+      }
+    ],
+    "http://schema.org/name": [
+      {
+        "@language": "en",
+        "@value": "Java"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/james_gosling",
+    "@type": [
+      "http://xmlns.com/foaf/0.1/Person"
+    ],
+    "http://schema.org/affiliation": [
+      {
+        "@id": "http://example.org/sun_microsystems"
+      }
+    ],
+    "http://schema.org/birthDate": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#date",
+        "@value": "1955-05-19"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/name": [
+      {
+        "@value": "James Gosling"
+      }
+    ]
+  }
+]

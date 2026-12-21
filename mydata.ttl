@@ -1,0 +1,74 @@
+# =====================================================================
+#  Semantic Technologies - L2 RDF - Hands-on: your first RDF graph
+#  Tema:    Gjuhët e programimit, krijuesit e tyre dhe institucionet
+#  Autori:  Alban Tahiri (UBT - Computer Science and Engineering)
+# =====================================================================
+
+@prefix ex:     <http://example.org/> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------------
+#  Gjuhët e programimit
+# ---------------------------------------------------------------------
+
+ex:c_language a schema:ComputerLanguage ;
+    schema:name          "C"@en ;
+    schema:description   "General-purpose systems programming language"@en ,
+                         "Gjuhë programimi për sisteme, për qëllime të përgjithshme"@sq ;
+    ex:firstAppeared     "1972"^^xsd:gYear ;
+    ex:designedBy        ex:dennis_ritchie .
+
+ex:python a schema:ComputerLanguage ;
+    schema:name          "Python"@en ;
+    schema:description   "High-level, general-purpose programming language"@en ,
+                         "Gjuhë programimi e nivelit të lartë, për qëllime të përgjithshme"@sq ;
+    ex:firstAppeared     "1991"^^xsd:gYear ;
+    ex:designedBy        ex:guido_van_rossum ;
+    ex:influencedBy      ex:c_language .
+
+ex:java a schema:ComputerLanguage ;
+    schema:name          "Java"@en ;
+    schema:description   "Object-oriented, class-based programming language"@en ,
+                         "Gjuhë programimi e orientuar në objekte"@sq ;
+    ex:firstAppeared     "1995"^^xsd:gYear ;
+    ex:designedBy        ex:james_gosling ;
+    ex:influencedBy      ex:c_language .
+
+# ---------------------------------------------------------------------
+#  Krijuesit (persona)
+# ---------------------------------------------------------------------
+
+ex:dennis_ritchie a foaf:Person ;
+    foaf:name            "Dennis Ritchie" ;
+    schema:birthDate     "1941-09-09"^^xsd:date ;
+    schema:deathDate     "2011-10-12"^^xsd:date ;
+    schema:affiliation   ex:bell_labs .
+
+ex:guido_van_rossum a foaf:Person ;
+    foaf:name            "Guido van Rossum" ;
+    schema:birthDate     "1956-01-31"^^xsd:date ;
+    schema:affiliation   ex:cwi .
+
+ex:james_gosling a foaf:Person ;
+    foaf:name            "James Gosling" ;
+    schema:birthDate     "1955-05-19"^^xsd:date ;
+    schema:affiliation   ex:sun_microsystems .
+
+# ---------------------------------------------------------------------
+#  Institucionet ku u krijuan gjuhët
+# ---------------------------------------------------------------------
+
+ex:bell_labs a schema:Organization ;
+    schema:name          "Bell Labs"@en ;
+    schema:foundingDate  "1925"^^xsd:gYear .
+
+ex:cwi a schema:Organization ;
+    schema:name          "Centrum Wiskunde & Informatica"@nl ,
+                         "Qendra Kombëtare e Kërkimit për Matematikë dhe Informatikë"@sq ;
+    schema:foundingDate  "1946"^^xsd:gYear .
+
+ex:sun_microsystems a schema:Organization ;
+    schema:name          "Sun Microsystems"@en ;
+    schema:foundingDate  "1982"^^xsd:gYear .
