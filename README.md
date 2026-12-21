@@ -18,6 +18,10 @@ janë ndikuar nga C.
 | `foaf:Person` | `ex:dennis_ritchie`, `ex:guido_van_rossum`, `ex:james_gosling` |
 | `schema:Organization` | `ex:bell_labs`, `ex:cwi`, `ex:sun_microsystems` |
 
+## Diagrami i grafit
+
+![ProgLang Knowledge Graph](graph-diagram.png)
+
 ## Kërkesat e detyrës
 
 | Kërkesa | Si plotësohet |
