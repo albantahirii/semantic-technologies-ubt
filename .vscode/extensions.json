@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "stardog-union.vscode-stardog-languages",
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "editorconfig.editorconfig"
+  ]
+}

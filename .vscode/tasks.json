@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Setup · Create virtual environment",
+      "detail": "Create .venv and install requirements-dev.txt (rdflib + ruff)",
+      "type": "shell",
+      "command": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements-dev.txt",
+      "windows": {
+        "command": "python -m venv .venv; .venv\\Scripts\\python.exe -m pip install --upgrade pip; .venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt"
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Week 01 · Parse and serialise RDF",
+      "detail": "Summarise data/mydata.ttl and write JSON-LD and RDF/XML to output/",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+      "args": ["week-01-rdf-programming-languages/scripts/rdf_tools.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Week 02 · Validate RDFS model",
+      "detail": "Check the schema and data against all Detyra 2 and bonus requirements",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+      "args": ["week-02-rdfs-university-model/scripts/validate.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Week 02 · Validate RDFS model (show inferences)",
+      "detail": "Run all checks and list the triples an RDFS reasoner infers",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
+      "args": ["week-02-rdfs-university-model/scripts/validate.py", "--show-inferences"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint · Ruff",
+      "detail": "Check code style for all weeks",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/ruff check . && ${workspaceFolder}/.venv/bin/ruff format --check .",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\ruff.exe check .; ${workspaceFolder}\\.venv\\Scripts\\ruff.exe format --check ."
+      },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check · All weeks",
+      "detail": "Lint and run every non-destructive check",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Lint · Ruff", "Week 02 · Validate RDFS model"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

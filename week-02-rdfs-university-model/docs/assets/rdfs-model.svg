@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">University Semantic Knowledge Graph — RDFS model</title>
+  <desc id="desc">Classes Person, Student, Professor, Organization, University, Faculty and Course; subclass hierarchy; object properties memberOf, studiesAt, worksAt, enrolledIn, teaches, belongsTo, partOf; datatype properties hasName and hasCredits.</desc>
+
+  <defs>
+    <pattern id="grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#grid-minor)"/>
+      <path d="M100 0H0V100" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6fd0ff"/>
+    </marker>
+    <marker id="arrow-literal" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#a9c1e0"/>
+    </marker>
+    <style>
+      .title    { font: 600 20px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #eaf2ff; letter-spacing: 3px; }
+      .subtitle { font: 400 12px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; letter-spacing: 2px; }
+      .cls      { font: 600 15px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #eaf2ff; }
+      .lit      { font: 400 13px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; }
+      .prop     { font: 500 12px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #6fd0ff; }
+      .dprop    { font: 500 12px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; }
+      .small    { font: 400 11px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; }
+      .small-b  { font: 600 11px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #eaf2ff; letter-spacing: 1px; }
+      .zone     { font: 400 10px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #ffffff; fill-opacity: 0.35; }
+      .box      { fill: #0d2c54; stroke: #eaf2ff; stroke-width: 1.5; }
+      .literal  { fill: #0d2c54; stroke: #a9c1e0; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .tick     { stroke: #6fd0ff; stroke-width: 1.5; fill: none; }
+      .hier     { fill: none; stroke: #eaf2ff; stroke-width: 1.5; }
+      .obj      { fill: none; stroke: #6fd0ff; stroke-width: 1.6; }
+      .dat      { fill: none; stroke: #a9c1e0; stroke-width: 1.4; stroke-dasharray: 6 4; }
+      .frame    { fill: none; stroke: #eaf2ff; stroke-opacity: 0.55; }
+    </style>
+  </defs>
+
+  <!-- Sheet -->
+  <rect width="1280" height="800" fill="#0d2c54"/>
+  <rect width="1280" height="800" fill="url(#grid-major)"/>
+  <rect x="16" y="16" width="1248" height="768" class="frame" stroke-width="1.5"/>
+  <rect x="24" y="24" width="1232" height="752" class="frame" stroke-width="0.75"/>
+
+  <!-- Zone markers -->
+  <g class="zone" text-anchor="middle">
+    <text x="176" y="21">1</text><text x="496" y="21">2</text><text x="816" y="21">3</text><text x="1136" y="21">4</text>
+    <text x="20" y="214">A</text><text x="20" y="414">B</text><text x="20" y="614">C</text>
+  </g>
+
+  <!-- Heading -->
+  <text x="48" y="70" class="title">WEEK 02 · UNIVERSITY KNOWLEDGE GRAPH</text>
+  <text x="48" y="96" class="subtitle">RDFS MODEL · CLASSES · HIERARCHY · PROPERTIES (DOMAIN → RANGE)</text>
+  <line x1="48" y1="112" x2="620" y2="112" stroke="#6fd0ff" stroke-width="1"/>
+
+  <!-- Class hierarchy: Person -->
+  <path class="hier" d="M240 360V288H500V360M370 288V222"/>
+  <path d="M370 206L361 222H379Z" fill="#0d2c54" stroke="#eaf2ff" stroke-width="1.5"/>
+  <text x="378" y="270" class="small">subClassOf</text>
+
+  <!-- Class hierarchy: Organization -->
+  <path class="hier" d="M870 360V288H1130V360M990 288V222"/>
+  <path d="M990 206L981 222H999Z" fill="#0d2c54" stroke="#eaf2ff" stroke-width="1.5"/>
+  <text x="998" y="270" class="small">subClassOf</text>
+
+  <!-- Object properties -->
+  <path class="obj" d="M460 178H900" marker-end="url(#arrow)"/>
+  <text x="680" y="170" class="prop" text-anchor="middle">memberOf</text>
+
+  <path class="obj" d="M590 388H780" marker-end="url(#arrow)"/>
+  <text x="685" y="380" class="prop" text-anchor="middle">worksAt</text>
+
+  <path class="obj" d="M300 416V460H552A8 8 0 0 1 568 460H820V416" marker-end="url(#arrow)"/>
+  <text x="694" y="452" class="prop" text-anchor="middle">studiesAt</text>
+
+  <path class="obj" d="M240 416V588H590" marker-end="url(#arrow)"/>
+  <text x="415" y="580" class="prop" text-anchor="middle">enrolledIn</text>
+
+  <path class="obj" d="M560 416V500H650V560" marker-end="url(#arrow)"/>
+  <text x="605" y="492" class="prop" text-anchor="middle">teaches</text>
+
+  <path class="obj" d="M770 588H900V416" marker-end="url(#arrow)"/>
+  <text x="835" y="580" class="prop" text-anchor="middle">belongsTo</text>
+
+  <path class="obj" d="M960 388H1040" marker-end="url(#arrow)"/>
+  <text x="1000" y="380" class="prop" text-anchor="middle">partOf</text>
+
+  <!-- Datatype properties -->
+  <path class="dat" d="M280 178H200" marker-end="url(#arrow-literal)"/>
+  <text x="240" y="170" class="dprop" text-anchor="middle">hasName</text>
+
+  <path class="dat" d="M680 616V680" marker-end="url(#arrow-literal)"/>
+  <text x="690" y="652" class="dprop">hasCredits</text>
+
+  <!-- Classes -->
+  <g>
+    <rect class="box" x="280" y="150" width="180" height="56"/>
+    <text class="cls" x="370" y="183" text-anchor="middle">uni:Person</text>
+
+    <rect class="box" x="150" y="360" width="180" height="56"/>
+    <text class="cls" x="240" y="393" text-anchor="middle">uni:Student</text>
+
+    <rect class="box" x="410" y="360" width="180" height="56"/>
+    <text class="cls" x="500" y="393" text-anchor="middle">uni:Professor</text>
+
+    <rect class="box" x="900" y="150" width="180" height="56"/>
+    <text class="cls" x="990" y="183" text-anchor="middle">uni:Organization</text>
+
+    <rect class="box" x="780" y="360" width="180" height="56"/>
+    <text class="cls" x="870" y="393" text-anchor="middle">uni:Faculty</text>
+
+    <rect class="box" x="1040" y="360" width="180" height="56"/>
+    <text class="cls" x="1130" y="393" text-anchor="middle">uni:University</text>
+
+    <rect class="box" x="590" y="560" width="180" height="56"/>
+    <text class="cls" x="680" y="593" text-anchor="middle">uni:Course</text>
+  </g>
+
+  <!-- Corner ticks on classes -->
+  <g class="tick">
+    <path d="M280 158V150H288M452 150H460V158M460 198V206H452M288 206H280V198"/>
+    <path d="M150 368V360H158M322 360H330V368M330 408V416H322M158 416H150V408"/>
+    <path d="M410 368V360H418M582 360H590V368M590 408V416H582M418 416H410V408"/>
+    <path d="M900 158V150H908M1072 150H1080V158M1080 198V206H1072M908 206H900V198"/>
+    <path d="M780 368V360H788M952 360H960V368M960 408V416H952M788 416H780V408"/>
+    <path d="M1040 368V360H1048M1212 360H1220V368M1220 408V416H1212M1048 416H1040V408"/>
+    <path d="M590 568V560H598M762 560H770V568M770 608V616H762M598 616H590V608"/>
+  </g>
+
+  <!-- Literals -->
+  <rect class="literal" x="40" y="160" width="160" height="36"/>
+  <text class="lit" x="120" y="183" text-anchor="middle">xsd:string</text>
+  <rect class="literal" x="600" y="680" width="160" height="36"/>
+  <text class="lit" x="680" y="703" text-anchor="middle">xsd:integer</text>
+
+  <!-- Legend -->
+  <g transform="translate(48 656)">
+    <text class="small-b" x="0" y="0">LEGEND</text>
+    <line x1="0" y1="8" x2="400" y2="8" stroke="#eaf2ff" stroke-opacity="0.4"/>
+    <path class="hier" d="M0 34H40"/><path d="M48 34L40 29V39Z" fill="#0d2c54" stroke="#eaf2ff" stroke-width="1.5"/>
+    <text class="small" x="62" y="38">rdfs:subClassOf</text>
+    <path class="obj" d="M210 34H250" marker-end="url(#arrow)"/>
+    <text class="small" x="262" y="38">object property</text>
+    <path class="dat" d="M0 62H40" marker-end="url(#arrow-literal)"/>
+    <text class="small" x="62" y="66">datatype property</text>
+    <rect class="literal" x="210" y="53" width="40" height="18"/>
+    <text class="small" x="262" y="66">literal (XSD)</text>
+    <text class="small" x="0" y="96">studiesAt, worksAt  rdfs:subPropertyOf  memberOf</text>
+  </g>
+
+  <!-- Title block -->
+  <g transform="translate(904 640)">
+    <rect x="0" y="0" width="336" height="120" fill="#0d2c54" stroke="#eaf2ff" stroke-width="1.2"/>
+    <path d="M0 32H336M0 64H336M0 92H336M168 92V120" stroke="#eaf2ff" stroke-opacity="0.5"/>
+    <text class="small-b" x="12" y="21">WEEK 02 · RDFS SCHEMA</text>
+    <text class="small" x="12" y="53">uni: example.org/university/ontology#</text>
+    <text class="small" x="12" y="83">SOURCE</text>
+    <text class="small-b" x="80" y="83">university-schema.ttl</text>
+    <text class="small" x="12" y="111">7 CLASSES</text>
+    <text class="small" x="180" y="111">9 PROPERTIES</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmM2EyM2FlMy01NTU3LTQ5N2MtOGNhYi1hNDA0Y2I1NjkyZGUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKWaotC9mtqlT+M3TYEjWP4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3Njg0YjhiMi1lYzcwLTQxNTItYmE2NC0yYzMyNTdlOGZjZjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoZI/0ATrZ5fBVN4uOqrjhEAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvLh4BW698c55CmhmidnproXJuI1OcWDGe5mfIIL/zvmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPl3/aa69oyYxOnYHP3ewpgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGezrCAjnqGQ1tbmE4/n16YN8N6gmvD1oPkDgfKIQU3zZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSPwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmYzYTIzYWUzLTU1NTctNDk3Yy04Y2FiLWE0MDRjYjU2OTJkZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEyMjY4ZWQ5LTVlZTgtNDQxMi1iMTZhLTZiZjllYmY5ZTIzZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC8uHgFbr3xznkKaGaJ2emuhcm4jU5xYMZ7mZ8ggv/O+aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggcR/kSsoftkHurzlmFM9Ifs1rHRs1QwxBcgdVGKtUGpWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggQ62LK8jTu+3byVaUJzwatYXFZQRqIh1R/6KalB3mdSl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFk2Vq9u1TYZduryf82PnlYpPzD68/jMk/Hg3HDSVi/xS42Zb+1ZiPNlOFPNIKpVb+KlhPquCZl423lnaKSMYnU=</c2pa:manifest></metadata></svg>

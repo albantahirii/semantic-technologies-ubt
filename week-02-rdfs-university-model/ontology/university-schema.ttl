@@ -1,0 +1,141 @@
+# =============================================================================
+#  University Semantic Knowledge Graph — RDFS schema (TBox)
+# -----------------------------------------------------------------------------
+#  Detyra 2, Part 4: declarations of classes, the class hierarchy and the
+#  properties (with domain and range), written in Turtle using RDF + RDFS only.
+#
+#  Instance data (Part 3) lives in ../data/university-data.ttl and reuses the
+#  vocabulary defined here.
+#
+#  Bonus: the model also covers the reference model from lecture L03_RDF
+#  (classes Person, Student, Professor, Course, Faculty; properties teaches,
+#  enrolledIn, belongsTo, hasName, hasCredits). See docs/bonus-l03-reference-model.md.
+# =============================================================================
+
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix uni:  <http://example.org/university/ontology#> .
+
+
+# -----------------------------------------------------------------------------
+#  Classes and class hierarchy (Part 1)
+#
+#      Person                 Organization            Course
+#       ├── Student            ├── University
+#       └── Professor          └── Faculty
+# -----------------------------------------------------------------------------
+
+uni:Person
+    a               rdfs:Class ;
+    rdfs:label      "Person"@en , "Person"@sq ;
+    rdfs:comment    "A human being who takes part in university life."@en .
+
+uni:Student
+    a               rdfs:Class ;
+    rdfs:subClassOf uni:Person ;
+    rdfs:label      "Student"@en , "Student"@sq ;
+    rdfs:comment    "A person who studies at a faculty and enrols in its courses."@en .
+
+uni:Professor
+    a               rdfs:Class ;
+    rdfs:subClassOf uni:Person ;
+    rdfs:label      "Professor"@en , "Profesor"@sq ;
+    rdfs:comment    "A person who works at a faculty and teaches courses."@en .
+
+uni:Organization
+    a               rdfs:Class ;
+    rdfs:label      "Organization"@en , "Organizatë"@sq ;
+    rdfs:comment    "An academic organisational unit that people can be members of."@en .
+
+uni:University
+    a               rdfs:Class ;
+    rdfs:subClassOf uni:Organization ;
+    rdfs:label      "University"@en , "Universitet"@sq ;
+    rdfs:comment    "A higher-education institution made up of faculties."@en .
+
+uni:Faculty
+    a               rdfs:Class ;
+    rdfs:subClassOf uni:Organization ;
+    rdfs:label      "Faculty"@en , "Fakultet"@sq ;
+    rdfs:comment    "An academic division of a university that offers courses."@en .
+
+uni:Course
+    a               rdfs:Class ;
+    rdfs:label      "Course"@en , "Lëndë"@sq ;
+    rdfs:comment    "A unit of teaching offered by a faculty."@en .
+
+
+# -----------------------------------------------------------------------------
+#  Object properties (Part 2) — link two resources
+# -----------------------------------------------------------------------------
+
+uni:memberOf
+    a               rdf:Property ;
+    rdfs:domain     uni:Person ;
+    rdfs:range      uni:Organization ;
+    rdfs:label      "member of"@en , "anëtar i"@sq ;
+    rdfs:comment    "General membership of a person in an organisation."@en .
+
+uni:studiesAt
+    a                  rdf:Property ;
+    rdfs:subPropertyOf uni:memberOf ;
+    rdfs:domain        uni:Student ;
+    rdfs:range         uni:Faculty ;
+    rdfs:label         "studies at"@en , "studion në"@sq ;
+    rdfs:comment       "The faculty a student is studying at."@en .
+
+uni:worksAt
+    a                  rdf:Property ;
+    rdfs:subPropertyOf uni:memberOf ;
+    rdfs:domain        uni:Professor ;
+    rdfs:range         uni:Faculty ;
+    rdfs:label         "works at"@en , "punon në"@sq ;
+    rdfs:comment       "The faculty a professor is employed at."@en .
+
+uni:enrolledIn
+    a               rdf:Property ;
+    rdfs:domain     uni:Student ;
+    rdfs:range      uni:Course ;
+    rdfs:label      "enrolled in"@en , "i regjistruar në"@sq ;
+    rdfs:comment    "A course the student is enrolled in."@en .
+
+uni:teaches
+    a               rdf:Property ;
+    rdfs:domain     uni:Professor ;
+    rdfs:range      uni:Course ;
+    rdfs:label      "teaches"@en , "jep mësim"@sq ;
+    rdfs:comment    "A course the professor teaches."@en .
+
+uni:belongsTo
+    a               rdf:Property ;
+    rdfs:domain     uni:Course ;
+    rdfs:range      uni:Faculty ;
+    rdfs:label      "belongs to"@en , "i përket"@sq ;
+    rdfs:comment    "The faculty a course belongs to, i.e. the faculty that offers it."@en .
+
+uni:partOf
+    a               rdf:Property ;
+    rdfs:domain     uni:Faculty ;
+    rdfs:range      uni:University ;
+    rdfs:label      "part of"@en , "pjesë e"@sq ;
+    rdfs:comment    "The university a faculty belongs to."@en .
+
+
+# -----------------------------------------------------------------------------
+#  Datatype properties (Part 2) — link a resource to a literal value
+# -----------------------------------------------------------------------------
+
+uni:hasName
+    a               rdf:Property ;
+    rdfs:domain     uni:Person ;
+    rdfs:range      xsd:string ;
+    rdfs:label      "has name"@en , "ka emrin"@sq ;
+    rdfs:comment    "The full name of a person."@en .
+
+uni:hasCredits
+    a               rdf:Property ;
+    rdfs:domain     uni:Course ;
+    rdfs:range      xsd:integer ;
+    rdfs:label      "has credits"@en , "ka kredi"@sq ;
+    rdfs:comment    "The number of ECTS credits a course is worth."@en .

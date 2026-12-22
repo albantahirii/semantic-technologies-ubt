@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="title">Week 01 — RDF graph of programming languages</title>
+  <desc id="desc">Nine resources from mydata.ttl: the languages C, Python and Java; their designers Dennis Ritchie, Guido van Rossum and James Gosling; and the organisations Bell Labs, CWI and Sun Microsystems. Edges: designedBy, affiliation and influencedBy.</desc>
+
+  <defs>
+    <pattern id="grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#grid-minor)"/>
+      <path d="M100 0H0V100" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6fd0ff"/>
+    </marker>
+    <style>
+      .title    { font: 600 20px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #eaf2ff; letter-spacing: 3px; }
+      .subtitle { font: 400 12px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; letter-spacing: 2px; }
+      .iri      { font: 600 14px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #eaf2ff; }
+      .attr     { font: 400 11px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; }
+      .colhead  { font: 500 11px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #6fd0ff; letter-spacing: 1px; }
+      .prop     { font: 500 11.5px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #6fd0ff; }
+      .small    { font: 400 11px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #a9c1e0; }
+      .small-b  { font: 600 11px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #eaf2ff; letter-spacing: 1px; }
+      .zone     { font: 400 10px 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace; fill: #ffffff; fill-opacity: 0.35; }
+      .box      { fill: #0d2c54; stroke: #eaf2ff; stroke-width: 1.5; }
+      .rule     { stroke: #eaf2ff; stroke-opacity: 0.35; }
+      .tick     { stroke: #6fd0ff; stroke-width: 1.5; fill: none; }
+      .obj      { fill: none; stroke: #6fd0ff; stroke-width: 1.6; }
+      .frame    { fill: none; stroke: #eaf2ff; stroke-opacity: 0.55; }
+    </style>
+  </defs>
+
+  <!-- Sheet -->
+  <rect width="1280" height="800" fill="#0d2c54"/>
+  <rect width="1280" height="800" fill="url(#grid-major)"/>
+  <rect x="16" y="16" width="1248" height="768" class="frame" stroke-width="1.5"/>
+  <rect x="24" y="24" width="1232" height="752" class="frame" stroke-width="0.75"/>
+  <g class="zone" text-anchor="middle">
+    <text x="176" y="21">1</text><text x="496" y="21">2</text><text x="816" y="21">3</text><text x="1136" y="21">4</text>
+    <text x="20" y="214">A</text><text x="20" y="414">B</text><text x="20" y="614">C</text>
+  </g>
+
+  <!-- Heading -->
+  <text x="48" y="70" class="title">WEEK 01 · RDF GRAPH — PROGRAMMING LANGUAGES</text>
+  <text x="48" y="96" class="subtitle">MYDATA.TTL · 9 RESOURCES · 43 TRIPLES · TURTLE → JSON-LD, RDF/XML</text>
+  <line x1="48" y1="112" x2="720" y2="112" stroke="#6fd0ff" stroke-width="1"/>
+
+  <!-- Column headers: rdf:type of each column -->
+  <text x="235" y="154" class="colhead" text-anchor="middle">a schema:ComputerLanguage</text>
+  <text x="645" y="154" class="colhead" text-anchor="middle">a foaf:Person</text>
+  <text x="1080" y="154" class="colhead" text-anchor="middle">a schema:Organization</text>
+
+  <!-- Edges: designedBy -->
+  <path class="obj" d="M370 225H500" marker-end="url(#arrow)"/>
+  <text x="435" y="217" class="prop" text-anchor="middle">ex:designedBy</text>
+  <path class="obj" d="M370 405H500" marker-end="url(#arrow)"/>
+  <text x="435" y="397" class="prop" text-anchor="middle">ex:designedBy</text>
+  <path class="obj" d="M370 585H500" marker-end="url(#arrow)"/>
+  <text x="435" y="577" class="prop" text-anchor="middle">ex:designedBy</text>
+
+  <!-- Edges: affiliation -->
+  <path class="obj" d="M790 225H930" marker-end="url(#arrow)"/>
+  <text x="860" y="217" class="prop" text-anchor="middle">schema:affiliation</text>
+  <path class="obj" d="M790 405H930" marker-end="url(#arrow)"/>
+  <text x="860" y="397" class="prop" text-anchor="middle">schema:affiliation</text>
+  <path class="obj" d="M790 585H930" marker-end="url(#arrow)"/>
+  <text x="860" y="577" class="prop" text-anchor="middle">schema:affiliation</text>
+
+  <!-- Edges: influencedBy -->
+  <path class="obj" d="M235 460V530" marker-end="url(#arrow)"/>
+  <text x="245" y="499" class="prop">ex:influencedBy</text>
+  <path class="obj" d="M100 225H64V585H100" marker-end="url(#arrow)"/>
+  <text x="54" y="405" class="prop" text-anchor="middle" transform="rotate(-90 54 405)">ex:influencedBy</text>
+
+  <!-- Row 1 -->
+  <rect class="box" x="100" y="170" width="270" height="110"/>
+  <text class="iri" x="114" y="194">ex:python</text>
+  <line class="rule" x1="100" y1="204" x2="370" y2="204"/>
+  <text class="attr" x="114" y="226">name "Python"@en</text>
+  <text class="attr" x="114" y="246">firstAppeared "1991"^^xsd:gYear</text>
+  <text class="attr" x="114" y="266">description @en, @sq</text>
+
+  <rect class="box" x="500" y="170" width="290" height="110"/>
+  <text class="iri" x="514" y="194">ex:guido_van_rossum</text>
+  <line class="rule" x1="500" y1="204" x2="790" y2="204"/>
+  <text class="attr" x="514" y="226">name "Guido van Rossum"</text>
+  <text class="attr" x="514" y="246">birthDate "1956-01-31"^^xsd:date</text>
+
+  <rect class="box" x="930" y="170" width="300" height="110"/>
+  <text class="iri" x="944" y="194">ex:cwi</text>
+  <line class="rule" x1="930" y1="204" x2="1230" y2="204"/>
+  <text class="attr" x="944" y="226">name "Centrum Wiskunde &amp; Informatica"@nl</text>
+  <text class="attr" x="944" y="246">name (@sq)</text>
+  <text class="attr" x="944" y="266">foundingDate "1946"^^xsd:gYear</text>
+
+  <!-- Row 2 -->
+  <rect class="box" x="100" y="350" width="270" height="110"/>
+  <text class="iri" x="114" y="374">ex:java</text>
+  <line class="rule" x1="100" y1="384" x2="370" y2="384"/>
+  <text class="attr" x="114" y="406">name "Java"@en</text>
+  <text class="attr" x="114" y="426">firstAppeared "1995"^^xsd:gYear</text>
+  <text class="attr" x="114" y="446">description @en, @sq</text>
+
+  <rect class="box" x="500" y="350" width="290" height="110"/>
+  <text class="iri" x="514" y="374">ex:james_gosling</text>
+  <line class="rule" x1="500" y1="384" x2="790" y2="384"/>
+  <text class="attr" x="514" y="406">name "James Gosling"</text>
+  <text class="attr" x="514" y="426">birthDate "1955-05-19"^^xsd:date</text>
+
+  <rect class="box" x="930" y="350" width="300" height="110"/>
+  <text class="iri" x="944" y="374">ex:sun_microsystems</text>
+  <line class="rule" x1="930" y1="384" x2="1230" y2="384"/>
+  <text class="attr" x="944" y="406">name "Sun Microsystems"@en</text>
+  <text class="attr" x="944" y="426">foundingDate "1982"^^xsd:gYear</text>
+
+  <!-- Row 3 -->
+  <rect class="box" x="100" y="530" width="270" height="110"/>
+  <text class="iri" x="114" y="554">ex:c_language</text>
+  <line class="rule" x1="100" y1="564" x2="370" y2="564"/>
+  <text class="attr" x="114" y="586">name "C"@en</text>
+  <text class="attr" x="114" y="606">firstAppeared "1972"^^xsd:gYear</text>
+  <text class="attr" x="114" y="626">description @en, @sq</text>
+
+  <rect class="box" x="500" y="530" width="290" height="110"/>
+  <text class="iri" x="514" y="554">ex:dennis_ritchie</text>
+  <line class="rule" x1="500" y1="564" x2="790" y2="564"/>
+  <text class="attr" x="514" y="586">name "Dennis Ritchie"</text>
+  <text class="attr" x="514" y="606">birthDate "1941-09-09"^^xsd:date</text>
+  <text class="attr" x="514" y="626">deathDate "2011-10-12"^^xsd:date</text>
+
+  <rect class="box" x="930" y="530" width="300" height="110"/>
+  <text class="iri" x="944" y="554">ex:bell_labs</text>
+  <line class="rule" x1="930" y1="564" x2="1230" y2="564"/>
+  <text class="attr" x="944" y="586">name "Bell Labs"@en</text>
+  <text class="attr" x="944" y="606">foundingDate "1925"^^xsd:gYear</text>
+
+  <!-- Corner ticks -->
+  <g class="tick">
+    <path d="M100 178V170H108M362 170H370V178M370 272V280H362M108 280H100V272"/>
+    <path d="M500 178V170H508M782 170H790V178M790 272V280H782M508 280H500V272"/>
+    <path d="M930 178V170H938M1222 170H1230V178M1230 272V280H1222M938 280H930V272"/>
+    <path d="M100 358V350H108M362 350H370V358M370 452V460H362M108 460H100V452"/>
+    <path d="M500 358V350H508M782 350H790V358M790 452V460H782M508 460H500V452"/>
+    <path d="M930 358V350H938M1222 350H1230V358M1230 452V460H1222M938 460H930V452"/>
+    <path d="M100 538V530H108M362 530H370V538M370 632V640H362M108 640H100V632"/>
+    <path d="M500 538V530H508M782 530H790V538M790 632V640H782M508 640H500V632"/>
+    <path d="M930 538V530H938M1222 530H1230V538M1230 632V640H1222M938 640H930V632"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(48 676)">
+    <text class="small-b" x="0" y="0">LEGEND</text>
+    <line x1="0" y1="8" x2="460" y2="8" stroke="#eaf2ff" stroke-opacity="0.4"/>
+    <path class="obj" d="M0 34H40" marker-end="url(#arrow)"/>
+    <text class="small" x="54" y="38">object property (resource → resource)</text>
+    <text class="small" x="0" y="64">"…"@lang</text>
+    <text class="small" x="120" y="64">language-tagged literal</text>
+    <text class="small" x="0" y="86">"…"^^xsd:</text>
+    <text class="small" x="120" y="86">typed literal</text>
+  </g>
+
+  <!-- Title block -->
+  <g transform="translate(904 660)">
+    <rect x="0" y="0" width="336" height="100" fill="#0d2c54" stroke="#eaf2ff" stroke-width="1.2"/>
+    <path d="M0 32H336M0 66H336M168 66V100" stroke="#eaf2ff" stroke-opacity="0.5"/>
+    <text class="small-b" x="12" y="21">WEEK 01 · RDF DATA GRAPH</text>
+    <text class="small" x="12" y="54">SOURCE</text>
+    <text class="small-b" x="80" y="54">data/mydata.ttl</text>
+    <text class="small" x="12" y="88">9 RESOURCES</text>
+    <text class="small" x="180" y="88">43 TRIPLES</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0NWRjNzRhYy00ZWRiLTRiYTItYTJiNy05YTE0ZDhlMGM4YzQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN8Mjt8MOFbcaPe0qPGe1j8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5NTI5ODI3NS1iYWNkLTQxNDItOTZkOC1kYmJjZWRlYjMzOTRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSZoUWkD+dg+twYYe1B6BLQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg2bFshu7K3o2gg4iIt+/9WcSy41+2sFuZHcEMLlNksW6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaG9df9B3d+n0x4FK6khayeMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICKV4EjRH0fX900FkyP+2NblKpEpHctiYdzjBzVSb6kUZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSg6Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQ1ZGM3NGFjLTRlZGItNGJhMi1hMmI3LTlhMTRkOGUwYzhjNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk0YzJhZjJmLThkMWUtNDI1My1hZWU2LTAzYTkzNDljMGRhYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDZsWyG7srejaCDiIi37/1ZxLLjX7awW5kdwQwuU2SxbqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggGZyBPlOgOEQU6Co7vs6/DOFy/E5+rS4XFdWzBbHJgm6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggvfGjNkg6FxlLfjg2IVIbjhzYcIyKYRcimE77xdJuCb90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFOmiJTiJNfnmJ6wT7JwXB8Ur0nCGTYAKFp91NehrtSf7V/aIICF6exbtXKMCh1raMcc0Davmo7PujcInporgHQ=</c2pa:manifest></metadata></svg>

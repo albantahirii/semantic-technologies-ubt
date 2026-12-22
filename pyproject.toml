@@ -1,0 +1,9 @@
+# Shared tooling configuration for every week's Python scripts.
+# Runtime dependencies are in requirements.txt; development tools in requirements-dev.txt.
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

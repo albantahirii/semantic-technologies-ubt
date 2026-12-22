@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Week 01 · rdf_tools.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/week-01-rdf-programming-languages/scripts/rdf_tools.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "Week 02 · validate.py",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/week-02-rdfs-university-model/scripts/validate.py",
+      "args": ["--show-inferences"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}

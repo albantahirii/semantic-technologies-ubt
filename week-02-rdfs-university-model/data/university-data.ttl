@@ -1,0 +1,78 @@
+# =============================================================================
+#  University Semantic Knowledge Graph — instance data (ABox)
+# -----------------------------------------------------------------------------
+#  Detyra 2, Part 3: RDF triples describing a university, using the vocabulary
+#  from ../ontology/university-schema.ttl.
+#
+#  All entities are FICTIONAL. "Aldenmoor University", its faculty, courses,
+#  students and professors are invented examples and do not describe any real
+#  institution or person.
+#
+#  Each resource is typed with its most specific class only (e.g. uni:Student);
+#  the more general classes (e.g. uni:Person) follow from the RDFS hierarchy.
+# =============================================================================
+
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix uni:  <http://example.org/university/ontology#> .
+@prefix ex:   <http://example.org/university/data/> .
+
+
+# --- University --------------------------------------------------------------
+
+ex:AldenmoorUniversity
+    a              uni:University ;
+    rdfs:label     "Aldenmoor University"@en , "Universiteti Aldenmoor"@sq .
+
+
+# --- Faculty -----------------------------------------------------------------
+
+ex:FacultyOfComputing
+    a              uni:Faculty ;
+    rdfs:label     "Faculty of Computing"@en , "Fakulteti i Kompjuterikës"@sq ;
+    uni:partOf     ex:AldenmoorUniversity .
+
+
+# --- Courses -----------------------------------------------------------------
+
+ex:KnowledgeGraphEngineering
+    a              uni:Course ;
+    rdfs:label     "Knowledge Graph Engineering"@en ,
+                   "Inxhinieria e Grafeve të Njohurive"@sq ;
+    uni:belongsTo  ex:FacultyOfComputing ;
+    uni:hasCredits 6 .
+
+ex:DataNetworks
+    a              uni:Course ;
+    rdfs:label     "Data Networks"@en , "Rrjetet e të Dhënave"@sq ;
+    uni:belongsTo  ex:FacultyOfComputing ;
+    uni:hasCredits 5 .
+
+
+# --- Students ----------------------------------------------------------------
+
+ex:EliraVenhari
+    a              uni:Student ;
+    uni:hasName    "Elira Venhari" ;
+    uni:studiesAt  ex:FacultyOfComputing ;
+    uni:enrolledIn ex:KnowledgeGraphEngineering , ex:DataNetworks .
+
+ex:DrenMarlaku
+    a              uni:Student ;
+    uni:hasName    "Dren Marlaku" ;
+    uni:studiesAt  ex:FacultyOfComputing ;
+    uni:enrolledIn ex:KnowledgeGraphEngineering .
+
+
+# --- Professors --------------------------------------------------------------
+
+ex:MirelaKodheli
+    a              uni:Professor ;
+    uni:hasName    "Mirela Kodheli" ;
+    uni:worksAt    ex:FacultyOfComputing ;
+    uni:teaches    ex:KnowledgeGraphEngineering .
+
+ex:ArianTefta
+    a              uni:Professor ;
+    uni:hasName    "Arian Tefta" ;
+    uni:worksAt    ex:FacultyOfComputing ;
+    uni:teaches    ex:DataNetworks .

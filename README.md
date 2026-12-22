@@ -1,84 +1,94 @@
-# ProgLang Knowledge Graph - Semantic Technologies
+# Semantic Technologies — Weekly Assignments
 
-RDF knowledge graph in Turtle modelling programming languages, their creators and
-institutions, parsed and serialised with rdflib. Semantic Technologies course, L2 RDF (UBT).
+Hands-on assignments for the **Semantic Technologies** course, one folder per
+week. Each week builds on the previous one, from the RDF data model to RDFS
+schemas and beyond.
 
-**Lënda:** Semantic Technologies, L2 RDF (UBT, Computer Science and Engineering)
-**Studenti:** Alban Tahiri
+**Student:** Alban Tahiri
 
-## Tema
+![Course map](docs/assets/course-map.svg)
 
-Grafi modelon tri gjuhë programimi (C, Python, Java), personat që i krijuan dhe
-institucionet ku u krijuan. Lidhja `ex:influencedBy` tregon që Python dhe Java
-janë ndikuar nga C.
+## Weeks
 
-| Lloji | Burimet |
-|---|---|
-| `schema:ComputerLanguage` | `ex:c_language`, `ex:python`, `ex:java` |
-| `foaf:Person` | `ex:dennis_ritchie`, `ex:guido_van_rossum`, `ex:james_gosling` |
-| `schema:Organization` | `ex:bell_labs`, `ex:cwi`, `ex:sun_microsystems` |
+| Week | Topic | Assignment | Key concepts | Status |
+|------|-------|------------|--------------|--------|
+| [01](week-01-rdf-programming-languages/) | RDF — a first knowledge graph | L2 RDF hands-on | Triples, prefixes, typed and language-tagged literals, Turtle → JSON-LD / RDF/XML | Done |
+| [02](week-02-rdfs-university-model/) | RDFS — a university semantic model | Detyra 2 + L03_RDF bonus | Classes, `subClassOf`, domain/range, `subPropertyOf`, TBox vs ABox, inference | Done |
 
-## Diagrami i grafit
+Each week folder has its own `README.md` (objective, implementation, how to run,
+results) and a `docs/report.md` with the academic write-up in Albanian.
 
-![ProgLang Knowledge Graph](graph-diagram.png)
+## Repository structure
 
-## Kërkesat e detyrës
+```
+semantic-technologies-ubt/
+├── README.md
+├── docs/
+│   ├── conventions.md                 # Layout, naming, Turtle/Python style, data policy
+│   └── assets/course-map.svg
+├── week-01-rdf-programming-languages/
+│   ├── README.md
+│   ├── data/          scripts/          output/          docs/
+├── week-02-rdfs-university-model/
+│   ├── README.md
+│   ├── ontology/      data/             scripts/         docs/
+├── requirements.txt                   # Runtime dependencies (rdflib)
+├── requirements-dev.txt               # + development tools (ruff)
+├── pyproject.toml                     # Shared code style
+├── .editorconfig
+└── .vscode/                           # Shared tasks, debug configs, settings
+```
 
-| Kërkesa | Si plotësohet |
-|---|---|
-| Prefikset `ex:`, `foaf:`, `xsd:`, `schema:` | Të deklaruara në krye të `mydata.ttl` |
-| Të paktën 4 burime | 9 burime |
-| 15+ triple | 43 triple |
-| Typed literal | `"1991"^^xsd:gYear`, `"1956-01-31"^^xsd:date` |
-| Language tag | `"Python"@en`, përshkrime me `@en` dhe `@sq`, emri i CWI me `@nl` |
-| Lidhje mes burimeve | `ex:designedBy`, `ex:influencedBy`, `schema:affiliation` |
+All weeks share one Python environment, one code style and one VS Code
+configuration. The rules every week follows are in
+[`docs/conventions.md`](docs/conventions.md).
 
-## Ekzekutimi
+## Getting started
+
+Requires Python 3.9+.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+git clone https://github.com/albantahirii/semantic-technologies-ubt.git
+cd semantic-technologies-ubt
 
-# Kontrolli nga slide-i
-python -c "import rdflib; g=rdflib.Graph().parse('mydata.ttl'); print(len(g))"
-# -> 43
-
-# Parsimi + serializimi në JSON-LD dhe RDF/XML
-python rdf_tools.py
+python3 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt  # rdflib + ruff
 ```
 
-Rezultati:
+## Running the weeks
 
-```
-Triples:    43
-Resources:  9
-Predicates: 11
-Saved json-ld  -> output/mydata.jsonld
-Saved xml      -> output/mydata.rdf
-```
+All commands run from the repository root.
 
-## Krahasimi i formateve
+| Week | Command | What it does |
+|------|---------|--------------|
+| 01 | `python week-01-rdf-programming-languages/scripts/rdf_tools.py` | Parses the graph, prints a summary, writes JSON-LD and RDF/XML |
+| 02 | `python week-02-rdfs-university-model/scripts/validate.py` | Validates the RDFS model and data against all requirements |
+| 02 | `python week-02-rdfs-university-model/scripts/validate.py --show-inferences` | Also lists the triples an RDFS reasoner infers |
+| all | `ruff check . && ruff format --check .` | Checks code style |
 
-| Formati | Madhësia | Rreshta | Vërejtje |
-|---|---|---|---|
-| Turtle (`mydata.ttl`) | 3.2 KB | 74 | Më i lexueshmi për njeriun: prefikse, `;` dhe `,` për të shkurtuar tripletat |
-| RDF/XML (`mydata.rdf`) | 4.4 KB | 69 | Strukturë XML; typed literal dhe language tag dalin si atribute `rdf:datatype` dhe `xml:lang` |
-| JSON-LD (`mydata.jsonld`) | 5.4 KB | 240 | Më i gjati, sepse çdo vlerë shkruhet si objekt (`@value`, `@type`, `@language`); i përshtatshëm për web dhe API |
+### In VS Code
 
-Të tre formatet përmbajnë **të njëjtat 43 triple**: ndryshon vetëm sintaksa, jo grafi.
+Open the repository folder and accept the recommended extensions (Turtle
+language support, Python, EditorConfig). Then use **Terminal → Run Task…**:
 
-## Skedarët
+| Task | Purpose |
+|------|---------|
+| Setup · Create virtual environment | Creates `.venv` and installs `requirements-dev.txt` (run once) |
+| Week 01 · Parse and serialise RDF | Runs Week 01 |
+| Week 02 · Validate RDFS model | Runs Week 02's checks (also with inferences) |
+| Check · All weeks | Lint + Week 02 validation (default build task, <kbd>⇧⌘B</kbd>) |
 
-```
-proglang-knowledge-graph/
-├── mydata.ttl          # grafi RDF (deliverable)
-├── rdf_tools.py        # parsimi dhe serializimi me rdflib
-├── output/
-│   ├── mydata.jsonld   # serializimi JSON-LD
-│   └── mydata.rdf      # serializimi RDF/XML
-├── graph-diagram.png   # diagrami i grafit
-├── graph-sketch.jpg    # skica e vizatuar me dorë (deliverable)
-├── requirements.txt
-└── README.md
-```
+Each week's script can also be debugged from **Run and Debug**.
+
+## Data policy
+
+University datasets use **fictional** entities only: no real students,
+professors, courses, faculties or institutions (see
+[conventions](docs/conventions.md#5-data-policy)). Week 01 describes public
+historical facts about programming languages and their designers.
+
+## Technologies
+
+RDF 1.1 · RDFS · Turtle · JSON-LD · RDF/XML · Python 3 ·
+[rdflib](https://rdflib.readthedocs.io/) · [Ruff](https://docs.astral.sh/ruff/)
