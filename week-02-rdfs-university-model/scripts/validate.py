@@ -14,6 +14,11 @@ that the Turtle files are correct and consistent with each other:
 5. Bonus: the model contains the reference model from lecture L03_RDF, with
    the expected class hierarchy and the expected domain and range of each
    property.
+6. Part 5: every inference explained in the report is derivable by RDFS from
+   its declared premise alone, and the Q4 examples are new knowledge (not
+   declared in the data).
+
+Inferences are computed with the owlrl RDFS reasoner.
 
 On the domain/range check: RDFS treats rdfs:domain and rdfs:range as
 *inference rules*, not constraints. A triple that "violates" a domain is never
@@ -33,6 +38,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from owlrl import DeductiveClosure, RDFS_Semantics
 from rdflib import RDF, RDFS, XSD, Graph, Literal, Namespace, URIRef
 from rdflib.term import Node
 
@@ -41,6 +47,7 @@ SCHEMA_FILE = WEEK_DIR / "ontology" / "university-schema.ttl"
 DATA_FILE = WEEK_DIR / "data" / "university-data.ttl"
 
 UNI = Namespace("http://example.org/university/ontology#")
+DATA = Namespace("http://example.org/university/data/")
 
 # Minimums required by the assignment (Detyra 2).
 MIN_CLASSES = 5
@@ -65,6 +72,43 @@ REFERENCE_PROPERTIES: dict[URIRef, tuple[URIRef, URIRef]] = {
     UNI.hasName: (UNI.Person, XSD.string),
     UNI.hasCredits: (UNI.Course, XSD.integer),
 }
+
+# Part 5: the inferences answered in docs/report.md. Each entry is
+# (question, premise declared in the data, conclusion, conclusion must be new knowledge).
+PART5_INFERENCES: tuple[
+    tuple[str, tuple[URIRef, URIRef, URIRef], tuple[URIRef, URIRef, URIRef], bool], ...
+] = (
+    (
+        "Q1 class hierarchy",
+        (DATA.EliraVenhari, RDF.type, UNI.Student),
+        (DATA.EliraVenhari, RDF.type, UNI.Person),
+        True,
+    ),
+    (
+        "Q2 domain",
+        (DATA.MirelaKodheli, UNI.teaches, DATA.KnowledgeGraphEngineering),
+        (DATA.MirelaKodheli, RDF.type, UNI.Professor),
+        False,
+    ),
+    (
+        "Q3 range",
+        (DATA.EliraVenhari, UNI.enrolledIn, DATA.KnowledgeGraphEngineering),
+        (DATA.KnowledgeGraphEngineering, RDF.type, UNI.Course),
+        False,
+    ),
+    (
+        "Q4a sub-property",
+        (DATA.EliraVenhari, UNI.studiesAt, DATA.FacultyOfComputing),
+        (DATA.EliraVenhari, UNI.memberOf, DATA.FacultyOfComputing),
+        True,
+    ),
+    (
+        "Q4b sub-property + range",
+        (DATA.ArianTefta, UNI.worksAt, DATA.FacultyOfComputing),
+        (DATA.FacultyOfComputing, RDF.type, UNI.Organization),
+        True,
+    ),
+)
 
 # Built-in predicates that the data may use without declaring them.
 BUILT_IN_PREDICATES = {RDF.type, RDFS.label, RDFS.comment}
@@ -288,42 +332,59 @@ def check_reference_model(schema: Graph, report: Report) -> None:
         )
 
 
-# --- RDFS inference (for --show-inferences) ----------------------------------
+# --- RDFS inference ----------------------------------------------------------
+
+
+def is_rdf_vocabulary(node: Node) -> bool:
+    return isinstance(node, URIRef) and str(node).startswith((str(RDF), str(RDFS)))
 
 
 def rdfs_inferences(schema: Graph, data: Graph) -> Graph:
-    """Apply the core RDFS entailment rules and return only the new triples.
+    """Return the new triples an RDFS reasoner infers about the data.
 
-    Rules: rdfs7 (subPropertyOf), rdfs2 (domain), rdfs3 (range) and
-    rdfs9 (subClassOf), repeated until nothing new is derived.
+    The reasoner is owlrl (`DeductiveClosure(RDFS_Semantics).expand`), which
+    materialises the full RDFS closure of schema + data. RDFS semantics also
+    adds axiomatic triples about rdf:/rdfs: terms and states that everything is
+    an rdfs:Resource; those are filtered out so that only new knowledge about
+    our own resources remains.
     """
     closure = Graph()
+    for triple in schema:
+        closure.add(triple)
     for triple in data:
         closure.add(triple)
+    DeductiveClosure(RDFS_Semantics).expand(closure)
 
-    while True:
-        derived: set[tuple[Node, Node, Node]] = set()
-        for s, p, o in closure:
-            for super_property in schema.objects(p, RDFS.subPropertyOf):
-                derived.add((s, super_property, o))
-            for domain in schema.objects(p, RDFS.domain):
-                derived.add((s, RDF.type, domain))
-            if not isinstance(o, Literal):
-                for range_ in schema.objects(p, RDFS.range):
-                    derived.add((o, RDF.type, range_))
-            if p == RDF.type:
-                for super_class in schema.objects(o, RDFS.subClassOf):
-                    derived.add((s, RDF.type, super_class))
-
-        new = {triple for triple in derived if triple not in closure}
-        if not new:
-            break
-        for triple in new:
-            closure.add(triple)
-
-    inferred = closure - data
+    resources = set(data.subjects()) | {
+        o for _, p, o in data if p != RDF.type and isinstance(o, URIRef)
+    }
+    inferred = Graph()
     inferred.namespace_manager = data.namespace_manager
+    for triple in closure:
+        subject, _, obj = triple
+        if triple in schema or triple in data:
+            continue
+        if subject in resources and not is_rdf_vocabulary(obj):
+            inferred.add(triple)
     return inferred
+
+
+def check_part5_inferences(schema: Graph, data: Graph, report: Report) -> None:
+    """Part 5: each answered inference follows from its declared premise alone."""
+    for question, premise, conclusion, must_be_new in PART5_INFERENCES:
+        report.require(premise in data, f"Part 5 {question}: premise is not declared in the data")
+
+        premise_only = Graph()
+        premise_only.add(premise)
+        report.require(
+            conclusion in rdfs_inferences(schema, premise_only),
+            f"Part 5 {question}: conclusion is not derivable from the premise",
+        )
+        if must_be_new:
+            report.require(
+                conclusion not in data,
+                f"Part 5 {question}: conclusion is already declared, so it is not new knowledge",
+            )
 
 
 # --- Entry point -------------------------------------------------------------
@@ -352,6 +413,7 @@ def main() -> int:
     check_data(schema, data, report)
     check_minimums(schema, data, report)
     check_reference_model(schema, report)
+    check_part5_inferences(schema, data, report)
 
     print(f"Schema : {args.schema.name} ({len(schema)} triples)")
     print(f"Data   : {args.data.name} ({len(data)} triples)")
