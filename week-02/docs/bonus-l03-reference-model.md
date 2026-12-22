@@ -45,7 +45,7 @@ Të 5 klasat dhe të dy marrëdhëniet e nënklasës ekzistonin tashmë në mode
 | `uni:Faculty` | – | `uni:Organization` *(zgjerim)* |
 
 **Zgjerimi:** modeli ynë shton klasat `uni:Organization` dhe
-`uni:University`, sepse të dhënat përshkruajnë edhe vetë universitetin.
+`uni:University`, sepse modeli përshkruan edhe vetë universitetin (`uni:partOf`).
 `Faculty` dhe `University` janë nënklasa të `Organization`. Kjo nuk bie ndesh
 me sllajdin: `Faculty` mbetet klasë më vete, vetëm se tani ka edhe një
 superklasë.

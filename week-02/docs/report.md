@@ -3,8 +3,8 @@
 **Lënda:** Teknologjitë Semantike
 **Studenti:** Alban Tahiri
 
-> **Shënim:** Të gjitha të dhënat (universiteti, fakulteti, lëndët, studentët
-> dhe profesorët) janë **fiktive** dhe nuk përshkruajnë asnjë institucion apo
+> **Shënim:** Të gjitha të dhënat (fakulteti, lënda, studentja dhe
+> profesoresha) janë **fiktive** dhe nuk përshkruajnë asnjë institucion apo
 > person real.
 
 ## Skenari
@@ -84,44 +84,20 @@ mbulojnë modelin referent të leksionit L03_RDF (shih detyrën bonus në
 
 ## Pjesa 3 – RDF Triples
 
-**34 triples** që përshkruajnë universitetin fiktiv *Aldenmoor University* (subjekt – predikat – objekt):
+**10 triples**, saktësisht sa kërkon detyra (subjekt – predikat – objekt):
 
 | # | Subjekti | Predikati | Objekti |
 |---|----------|-----------|---------|
-| 1 | `ex:AldenmoorUniversity` | `rdf:type` | `uni:University` |
-| 2 | `ex:AldenmoorUniversity` | `rdfs:label` | `"Aldenmoor University"@en` |
-| 3 | `ex:AldenmoorUniversity` | `rdfs:label` | `"Universiteti Aldenmoor"@sq` |
-| 4 | `ex:FacultyOfComputing` | `rdf:type` | `uni:Faculty` |
-| 5 | `ex:FacultyOfComputing` | `rdfs:label` | `"Faculty of Computing"@en` |
-| 6 | `ex:FacultyOfComputing` | `rdfs:label` | `"Fakulteti i Kompjuterikës"@sq` |
-| 7 | `ex:FacultyOfComputing` | `uni:partOf` | `ex:AldenmoorUniversity` |
-| 8 | `ex:KnowledgeGraphEngineering` | `rdf:type` | `uni:Course` |
-| 9 | `ex:KnowledgeGraphEngineering` | `rdfs:label` | `"Knowledge Graph Engineering"@en` |
-| 10 | `ex:KnowledgeGraphEngineering` | `rdfs:label` | `"Inxhinieria e Grafeve të Njohurive"@sq` |
-| 11 | `ex:KnowledgeGraphEngineering` | `uni:belongsTo` | `ex:FacultyOfComputing` |
-| 12 | `ex:KnowledgeGraphEngineering` | `uni:hasCredits` | `"6"^^xsd:integer` |
-| 13 | `ex:DataNetworks` | `rdf:type` | `uni:Course` |
-| 14 | `ex:DataNetworks` | `rdfs:label` | `"Data Networks"@en` |
-| 15 | `ex:DataNetworks` | `rdfs:label` | `"Rrjetet e të Dhënave"@sq` |
-| 16 | `ex:DataNetworks` | `uni:belongsTo` | `ex:FacultyOfComputing` |
-| 17 | `ex:DataNetworks` | `uni:hasCredits` | `"5"^^xsd:integer` |
-| 18 | `ex:EliraVenhari` | `rdf:type` | `uni:Student` |
-| 19 | `ex:EliraVenhari` | `uni:hasName` | `"Elira Venhari"` |
-| 20 | `ex:EliraVenhari` | `uni:studiesAt` | `ex:FacultyOfComputing` |
-| 21 | `ex:EliraVenhari` | `uni:enrolledIn` | `ex:DataNetworks` |
-| 22 | `ex:EliraVenhari` | `uni:enrolledIn` | `ex:KnowledgeGraphEngineering` |
-| 23 | `ex:DrenMarlaku` | `rdf:type` | `uni:Student` |
-| 24 | `ex:DrenMarlaku` | `uni:hasName` | `"Dren Marlaku"` |
-| 25 | `ex:DrenMarlaku` | `uni:studiesAt` | `ex:FacultyOfComputing` |
-| 26 | `ex:DrenMarlaku` | `uni:enrolledIn` | `ex:KnowledgeGraphEngineering` |
-| 27 | `ex:MirelaKodheli` | `rdf:type` | `uni:Professor` |
-| 28 | `ex:MirelaKodheli` | `uni:hasName` | `"Mirela Kodheli"` |
-| 29 | `ex:MirelaKodheli` | `uni:worksAt` | `ex:FacultyOfComputing` |
-| 30 | `ex:MirelaKodheli` | `uni:teaches` | `ex:KnowledgeGraphEngineering` |
-| 31 | `ex:ArianTefta` | `rdf:type` | `uni:Professor` |
-| 32 | `ex:ArianTefta` | `uni:hasName` | `"Arian Tefta"` |
-| 33 | `ex:ArianTefta` | `uni:worksAt` | `ex:FacultyOfComputing` |
-| 34 | `ex:ArianTefta` | `uni:teaches` | `ex:DataNetworks` |
+| 1 | `ex:FacultyOfComputing` | `rdf:type` | `uni:Faculty` |
+| 2 | `ex:KnowledgeGraphEngineering` | `rdf:type` | `uni:Course` |
+| 3 | `ex:KnowledgeGraphEngineering` | `uni:belongsTo` | `ex:FacultyOfComputing` |
+| 4 | `ex:KnowledgeGraphEngineering` | `uni:hasCredits` | `"6"^^xsd:integer` |
+| 5 | `ex:EliraVenhari` | `rdf:type` | `uni:Student` |
+| 6 | `ex:EliraVenhari` | `uni:hasName` | `"Elira Venhari"` |
+| 7 | `ex:EliraVenhari` | `uni:studiesAt` | `ex:FacultyOfComputing` |
+| 8 | `ex:EliraVenhari` | `uni:enrolledIn` | `ex:KnowledgeGraphEngineering` |
+| 9 | `ex:MirelaKodheli` | `rdf:type` | `uni:Professor` |
+| 10 | `ex:MirelaKodheli` | `uni:teaches` | `ex:KnowledgeGraphEngineering` |
 
 Të njëjtat triples në Turtle gjenden në skedarin `data/university-data.ttl`.
 
@@ -131,16 +107,10 @@ Instancave u është dhënë vetëm klasa më specifike (rregullat shpjegohen n�
 nën-properties, një reasoner RDFS nxjerr automatikisht:
 
 ```turtle
-ex:AldenmoorUniversity rdf:type     uni:Organization .
-ex:FacultyOfComputing  rdf:type     uni:Organization .
-ex:EliraVenhari        rdf:type     uni:Person .
-ex:DrenMarlaku         rdf:type     uni:Person .
-ex:MirelaKodheli       rdf:type     uni:Person .
-ex:ArianTefta          rdf:type     uni:Person .
-ex:EliraVenhari        uni:memberOf ex:FacultyOfComputing .
-ex:DrenMarlaku         uni:memberOf ex:FacultyOfComputing .
-ex:MirelaKodheli       uni:memberOf ex:FacultyOfComputing .
-ex:ArianTefta          uni:memberOf ex:FacultyOfComputing .
+ex:FacultyOfComputing rdf:type     uni:Organization .
+ex:EliraVenhari       rdf:type     uni:Person .
+ex:MirelaKodheli      rdf:type     uni:Person .
+ex:EliraVenhari       uni:memberOf ex:FacultyOfComputing .
 ```
 
 ---
@@ -253,8 +223,8 @@ së personave). Meqë Elira është `uni:Student`, ajo është domosdoshmërisht
 mund të ketë `uni:hasName`.
 
 Ky triple **nuk** është i deklaruar në të dhëna, pra është njohuri e re. Në të
-njëjtën mënyrë nxirret `uni:Person` edhe për `ex:DrenMarlaku`, dhe përmes
-`uni:Professor rdfs:subClassOf uni:Person` edhe për të dy profesorët.
+njëjtën mënyrë, përmes `uni:Professor rdfs:subClassOf uni:Person`, nxirret
+`uni:Person` edhe për `ex:MirelaKodheli`.
 
 ### 2. Domain – çfarë nxjerrim për profesoreshën?
 
@@ -332,30 +302,29 @@ ex:EliraVenhari  uni:memberOf  ex:FacultyOfComputing .
 
 `uni:studiesAt` është një formë më specifike e `uni:memberOf`: kush studion në
 një fakultet është anëtar i tij. Të dhënat nuk përmbajnë asnjë triple me
-`uni:memberOf`, por reasoner-i e nxjerr për të katër personat (dy studentët me
-`studiesAt`, dy profesorët me `worksAt`). Kështu një pyetje e vetme si "kush
-janë anëtarët e fakultetit?" i gjen të gjithë, pa e shkruar këtë lidhje dy herë.
+`uni:memberOf`, por reasoner-i e nxjerr nga `studiesAt`. Kështu një pyetje si
+"kush janë anëtarët e fakultetit?" e gjen Elirën pa e shkruar këtë lidhje dy herë.
 
 **Shembulli 4b – zinxhir nxjerrjesh: nën-property + range (`rdfs7` → `rdfs3`)**
 
 **Deklaruar:**
 
 ```turtle
-uni:worksAt   rdfs:subPropertyOf  uni:memberOf .              # ontologjia
-uni:memberOf  rdfs:range          uni:Organization .          # ontologjia
-ex:ArianTefta uni:worksAt         ex:FacultyOfComputing .     # të dhënat
+uni:studiesAt    rdfs:subPropertyOf  uni:memberOf .            # ontologjia
+uni:memberOf     rdfs:range          uni:Organization .        # ontologjia
+ex:EliraVenhari  uni:studiesAt       ex:FacultyOfComputing .   # të dhënat
 ```
 
 **Nxjerrë**, në dy hapa:
 
 ```turtle
-ex:ArianTefta          uni:memberOf  ex:FacultyOfComputing .   # hapi 1: rdfs7
+ex:EliraVenhari        uni:memberOf  ex:FacultyOfComputing .   # hapi 1: rdfs7
 ex:FacultyOfComputing  rdf:type      uni:Organization .        # hapi 2: rdfs3 mbi hapin 1
 ```
 
 Në të dhëna fakulteti është deklaruar vetëm si `uni:Faculty`. Reasoner-i nxjerr
 që ai është edhe `uni:Organization` duke kombinuar dy rregulla: përfundimi i
-hapit të parë bëhet premisë e hapit të dytë. I njëjti përfundim del edhe nga
+hapit të parë (i njëjti si te 4a) bëhet premisë e hapit të dytë. I njëjti përfundim del edhe nga
 `uni:Faculty rdfs:subClassOf uni:Organization` (`rdfs9`). Kur dy rrugë të
 pavarura arrijnë te i njëjti përfundim, modeli është koherent.
 
@@ -367,11 +336,11 @@ pavarura arrijnë te i njëjti përfundim, modeli është koherent.
 | 2 | `ex:MirelaKodheli uni:teaches ex:KnowledgeGraphEngineering` | `rdfs2` | `ex:MirelaKodheli rdf:type uni:Professor` | Jo, konfirmon deklarimin |
 | 3 | `ex:EliraVenhari uni:enrolledIn ex:KnowledgeGraphEngineering` | `rdfs3` | `ex:KnowledgeGraphEngineering rdf:type uni:Course` | Jo, konfirmon deklarimin |
 | 4a | `ex:EliraVenhari uni:studiesAt ex:FacultyOfComputing` | `rdfs7` | `ex:EliraVenhari uni:memberOf ex:FacultyOfComputing` | Po |
-| 4b | `ex:ArianTefta uni:worksAt ex:FacultyOfComputing` | `rdfs7` → `rdfs3` | `ex:FacultyOfComputing rdf:type uni:Organization` | Po |
+| 4b | `ex:EliraVenhari uni:studiesAt ex:FacultyOfComputing` | `rdfs7` → `rdfs3` | `ex:FacultyOfComputing rdf:type uni:Organization` | Po |
 
 Çdo rresht verifikohet automatikisht nga `scripts/validate.py` me reasoner-in
 owlrl: përfundimi nxirret vetëm nga premisa e tij dhe skema, dhe përfundimet "Po" nuk ekzistojnë
-në të dhëna. Lista e plotë e 10 triple-ave që nxjerr reasoner-i është në
+në të dhëna. Lista e plotë e 4 triple-ave që nxjerr reasoner-i është në
 Pjesën 3.
 
 ### 5. RDF kundrejt RDFS
@@ -382,7 +351,7 @@ Pjesën 3.
 | Çfarë përshkruan | Fakte për resurse konkrete (instanca) | Klasat, hierarkitë dhe properties: "skema" e të dhënave |
 | Elementet kryesore | `rdf:type`, `rdf:Property`, IRI, literale | `rdfs:Class`, `rdfs:subClassOf`, `rdfs:subPropertyOf`, `rdfs:domain`, `rdfs:range`, `rdfs:label`, `rdfs:comment` |
 | Kuptimi (semantika) | Grafi thotë vetëm atë që është shkruar | Ka rregulla nxjerrjeje: nga faktet e deklaruara rrjedhin fakte të reja |
-| Në projektin tonë | `data/university-data.ttl` (34 triple) | `ontology/university-schema.ttl` (7 klasa, 9 properties) |
+| Në projektin tonë | `data/university-data.ttl` (10 triple) | `ontology/university-schema.ttl` (7 klasa, 9 properties) |
 
 Me pak fjalë: **RDF tregon *çfarë* dimë, RDFS tregon *si është organizuar* ajo
 që dimë.**
@@ -396,8 +365,8 @@ që dimë.**
    ajo që vlen për `uni:Person` vlen automatikisht për studentët dhe
    profesorët. Ajo që vlen për `uni:memberOf` vlen për `studiesAt` dhe
    `worksAt`.
-3. **Njohuri të reja pa përsëritje.** Nga 34 triple të deklaruara, reasoner-i
-   nxjerr edhe 10 të tjera (Pjesa 3). Nuk na duhet të shkruajmë
+3. **Njohuri të reja pa përsëritje.** Nga 10 triple të deklaruara, reasoner-i
+   nxjerr edhe 4 të tjera (Pjesa 3). Nuk na duhet të shkruajmë
    `ex:EliraVenhari rdf:type uni:Person` apo lidhjet `uni:memberOf`. Të dhënat
    mbeten të shkurtra dhe pa mospërputhje.
 4. **Pyetje më të fuqishme.** Një kërkim për të gjithë `uni:Person` kthen
@@ -420,7 +389,7 @@ nevojiten OWL ose SHACL. Në këtë projekt, kontrolli i gabimeve bëhet nga
 | Klasa | 5 | 7 |
 | Marrëdhënie nënklase (`rdfs:subClassOf`) | — | 4 |
 | Properties me domain dhe range | 5 | 9 |
-| RDF triples për universitetin | 10 | 34 |
+| RDF triples për universitetin | 10 | 10 |
 | Modeli RDFS në Turtle | ✓ | ✓ |
 | Pjesa 5: arsyetimi dhe nxjerrja e njohurive (5 pyetje) | — | ✓ |
 | Bonus: modeli referent L03_RDF (5 klasa, 5 properties) | — | ✓ |

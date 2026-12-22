@@ -17,13 +17,13 @@ against that vocabulary, and Part 5 shows what an RDFS reasoner can infer from i
 |------|-------------|-----------|
 | 1 – Classes | ≥ 5 classes and their subclass relations | 7 classes, 4 `rdfs:subClassOf` |
 | 2 – Properties | ≥ 5 properties with domain and range | 9 properties, 2 `rdfs:subPropertyOf` |
-| 3 – Triples | ≥ 10 RDF triples about a university | 34 triples |
+| 3 – Triples | ≥ 10 RDF triples about a university | exactly 10 triples |
 | 4 – RDFS model | Classes, hierarchy and properties in Turtle | `ontology/university-schema.ttl` |
 | 5 – Reasoning | Inference via subclass, domain, range + 2 more examples; RDF vs RDFS | Report Part 5; every inference verified |
 | Bonus – L03_RDF | Reference classes and properties with domain and range | Integrated and validated |
 
-All instance data is **fictional**: *Aldenmoor University* and its faculty,
-courses, students and professors are invented.
+All instance data is **fictional**: the faculty, course, student and professor
+are invented.
 
 ## The model
 
@@ -51,10 +51,11 @@ courses, students and professors are invented.
 
 ★ = property from the L03_RDF reference model (bonus).
 
-**Fictional dataset (`data/university-data.ttl`):** one university, one
-faculty, two courses (6 and 5 ECTS), two students and two professors. Every
-specific class and property is used directly. The general terms (`uni:Person`,
-`uni:Organization`, `uni:memberOf`) are reached through RDFS inference.
+**Fictional dataset (`data/university-data.ttl`):** exactly 10 triples: one
+faculty, one course (6 ECTS), one student and one professor. Every L03_RDF
+property (★) is used. The general terms (`uni:Person`, `uni:Organization`,
+`uni:memberOf`) are reached through RDFS inference; `worksAt`, `partOf` and
+`uni:University` stay defined in the schema without instances.
 
 ## Files
 
@@ -111,19 +112,19 @@ about our own resources.
 
 ```
 Schema : university-schema.ttl (88 triples)
-Data   : university-data.ttl (34 triples)
+Data   : university-data.ttl (10 triples)
 Classes: 7   Properties: 9
 
-RDFS inferences (10 new triples):
-  ex:AldenmoorUniversity rdf:type uni:Organization .
+RDFS inferences (4 new triples):
   ex:EliraVenhari rdf:type uni:Person .
   ex:EliraVenhari uni:memberOf ex:FacultyOfComputing .
-  ...
+  ex:FacultyOfComputing rdf:type uni:Organization .
+  ex:MirelaKodheli rdf:type uni:Person .
 
 PASS  All checks passed.
 ```
 
 An RDFS reasoner adds exactly what the model intends and nothing else (Part 5
 of the report explains each rule). It
-infers `uni:Person` for every student and professor, `uni:Organization` for the
-university and the faculty, and `uni:memberOf` from `studiesAt` / `worksAt`.
+infers `uni:Person` for the student and the professor, `uni:Organization` for
+the faculty, and `uni:memberOf` from `studiesAt`.
