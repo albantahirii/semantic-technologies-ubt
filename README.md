@@ -13,7 +13,7 @@ schemas and beyond.
 | Week | Topic | Assignment | Key concepts | Status |
 |------|-------|------------|--------------|--------|
 | [01](week-01-rdf-programming-languages/) | RDF — a first knowledge graph | L2 RDF hands-on | Triples, prefixes, typed and language-tagged literals, Turtle → JSON-LD / RDF/XML | Done |
-| [02](week-02-rdfs-university-model/) | RDFS — a university semantic model | Detyra 2 + L03_RDF bonus | Classes, `subClassOf`, domain/range, `subPropertyOf`, TBox vs ABox, inference | Done |
+| [02](week-02-rdfs-university-model/) | RDFS — a university semantic model | Detyra 2 (Parts 1–5) + L03_RDF bonus | Classes, `subClassOf`, domain/range, `subPropertyOf`, TBox vs ABox, inference | Done |
 
 Each week folder has its own `README.md` (objective, implementation, how to run,
 results) and a `docs/report.md` with the academic write-up in Albanian.
@@ -32,7 +32,7 @@ semantic-technologies-ubt/
 ├── week-02-rdfs-university-model/
 │   ├── README.md
 │   ├── ontology/      data/             scripts/         docs/
-├── requirements.txt                   # Runtime dependencies (rdflib)
+├── requirements.txt                   # Runtime dependencies (rdflib, owlrl)
 ├── requirements-dev.txt               # + development tools (ruff)
 ├── pyproject.toml                     # Shared code style
 ├── .editorconfig
@@ -53,7 +53,7 @@ cd semantic-technologies-ubt
 
 python3 -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements-dev.txt  # rdflib + ruff
+pip install -r requirements-dev.txt  # rdflib, owlrl + ruff
 ```
 
 ## Running the weeks
@@ -91,4 +91,5 @@ historical facts about programming languages and their designers.
 ## Technologies
 
 RDF 1.1 · RDFS · Turtle · JSON-LD · RDF/XML · Python 3 ·
-[rdflib](https://rdflib.readthedocs.io/) · [Ruff](https://docs.astral.sh/ruff/)
+[rdflib](https://rdflib.readthedocs.io/) · [owlrl](https://owl-rl.readthedocs.io/) (RDFS reasoner) ·
+[Ruff](https://docs.astral.sh/ruff/)
