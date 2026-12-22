@@ -1,7 +1,7 @@
 # Week 02 — RDFS: A University Semantic Model
 
-**Assignment:** Detyra 2 — design a university knowledge graph with RDF and RDFS,
-plus the bonus task (the reference model from lecture L03_RDF)
+**Assignment:** Detyra 2 (Parts 1–5) — design a university knowledge graph with RDF
+and RDFS and reason over it, plus the bonus task (the reference model from lecture L03_RDF)
 **Report (Albanian):** [`docs/report.md`](docs/report.md) ·
 **Bonus (Albanian):** [`docs/bonus-l03-reference-model.md`](docs/bonus-l03-reference-model.md) ·
 **Design notes:** [`docs/design-notes.md`](docs/design-notes.md)
@@ -11,7 +11,7 @@ plus the bonus task (the reference model from lecture L03_RDF)
 Week 01 described individual resources. This week adds the **schema layer**:
 an RDFS vocabulary that defines the classes, the class hierarchy and the
 properties (with domain and range) of a university. A dataset is then written
-against that vocabulary.
+against that vocabulary, and Part 5 shows what an RDFS reasoner can infer from it.
 
 | Part | Requirement | Delivered |
 |------|-------------|-----------|
@@ -19,6 +19,7 @@ against that vocabulary.
 | 2 – Properties | ≥ 5 properties with domain and range | 9 properties, 2 `rdfs:subPropertyOf` |
 | 3 – Triples | ≥ 10 RDF triples about a university | 34 triples |
 | 4 – RDFS model | Classes, hierarchy and properties in Turtle | `ontology/university-schema.ttl` |
+| 5 – Reasoning | Inference via subclass, domain, range + 2 more examples; RDF vs RDFS | Report Part 5; every inference verified |
 | Bonus – L03_RDF | Reference classes and properties with domain and range | Integrated and validated |
 
 All instance data is **fictional**: *Aldenmoor University* and its faculty,
@@ -66,7 +67,7 @@ week-02-rdfs-university-model/
 ├── scripts/
 │   └── validate.py                   # Consistency and requirement checks
 └── docs/
-    ├── report.md                     # Parts 1–4 write-up (Albanian)
+    ├── report.md                     # Parts 1–5 write-up (Albanian)
     ├── bonus-l03-reference-model.md  # Bonus write-up (Albanian)
     ├── design-notes.md               # Requirements analysis and design decisions
     └── assets/rdfs-model.svg
@@ -86,6 +87,12 @@ In VS Code: **Run Task → Week 02 · Validate RDFS model**.
 
 ### What the validator checks
 
+Inferences are computed with the **owlrl** RDFS reasoner
+(`DeductiveClosure(RDFS_Semantics).expand(g)`). RDFS also adds many axiomatic
+triples about `rdf:`/`rdfs:` terms, so the result is filtered to new knowledge
+about our own resources.
+
+
 - Both Turtle files parse.
 - Every property has exactly one `rdfs:domain` and one `rdfs:range`; every
   referenced class is declared; sub-properties are not broader than their
@@ -97,6 +104,8 @@ In VS Code: **Run Task → Week 02 · Validate RDFS model**.
 - Assignment minimums: ≥ 5 classes, ≥ 5 properties, ≥ 1 subclass relation,
   ≥ 10 triples.
 - Bonus: the L03_RDF classes, hierarchy, domains and ranges are present.
+- Part 5: each inference answered in the report follows from its declared
+  premise alone, and the two additional examples (Q4) are not already declared.
 
 ## Results
 
@@ -114,6 +123,7 @@ RDFS inferences (10 new triples):
 PASS  All checks passed.
 ```
 
-An RDFS reasoner adds exactly what the model intends and nothing else. It
+An RDFS reasoner adds exactly what the model intends and nothing else (Part 5
+of the report explains each rule). It
 infers `uni:Person` for every student and professor, `uni:Organization` for the
 university and the faculty, and `uni:memberOf` from `studiesAt` / `worksAt`.

@@ -18,8 +18,9 @@ RDFS**. No software implementation is required.
 | R3 | Part 2 – Properties | Identify properties, each with a domain and a range | ≥ 5 properties |
 | R4 | Part 3 – Triples | RDF triples describing a university (fictional data only) | ≥ 10 triples |
 | R5 | Part 4 – RDFS model | Declare classes, hierarchy and properties in **Turtle** | — |
-| R6 | Bonus – L03_RDF | Cover the lecture's reference model: classes Person, Student, Professor, Course, Faculty and properties teaches, enrolledIn, belongsTo, hasName, hasCredits, with domain and range filled in | 5 classes, 5 properties |
-| R7 | Documentation | Every visual is functional and uses one blueprint-style identity | — |
+| R6 | Part 5 – Reasoning | Answer the five inference questions (subclass, domain, range, two further examples, RDF vs RDFS) using our own model | 5 answers |
+| R7 | Bonus – L03_RDF | Cover the lecture's reference model: classes Person, Student, Professor, Course, Faculty and properties teaches, enrolledIn, belongsTo, hasName, hasCredits, with domain and range filled in | 5 classes, 5 properties |
+| R8 | Documentation | Every visual is functional and uses one blueprint-style identity | — |
 
 ### Constraints derived from the task
 
@@ -42,6 +43,7 @@ RDFS**. No software implementation is required.
 | Labels in English (`@en`) and Albanian (`@sq`) | Matches the bilingual course and demonstrates RDF language tags. |
 | Datatype properties `hasName` (`xsd:string`) and `hasCredits` (`xsd:integer`) | Show literal-valued properties alongside the object properties. |
 | Bonus integrated, not bolted on | The L03_RDF names replace our synonyms (`offeredBy` → `belongsTo`, `fullName` → `hasName`) so the model has one property per meaning; `hasCredits` is added. Details in `bonus-l03-reference-model.md`. |
+| owlrl as the RDFS reasoner | The library recommended in lecture L03 (`DeductiveClosure(RDFS_Semantics)`). It replaces a hand-written rule loop, so the project relies on a standard, tested implementation. Axiomatic `rdf:`/`rdfs:` triples are filtered out. |
 | One diagram, as SVG (`docs/assets/rdfs-model.svg`) | Vector, versionable, renders on GitHub and in VS Code. One blueprint style for the whole project instead of default Mermaid styling. |
 
 ### RDFS semantics to keep in mind
@@ -65,6 +67,8 @@ shows up as an error instead of a silent, wrong inference.
 | 7 | Validation: syntax, consistency, domain/range, minimums | Done |
 | 8 | Bonus: L03_RDF reference model integrated and validated (`docs/bonus-l03-reference-model.md`) | Done |
 | 9 | Model diagram (`docs/assets/rdfs-model.svg`) | Done |
+| 10 | Part 5 – reasoning answers in the report, each inference verified by `scripts/validate.py` | Done |
+| 11 | owlrl RDFS reasoner used for all inferences | Done |
 
 Possible extensions (outside the scope of Detyra 2): more courses and students,
 SPARQL queries over the graph, or an OWL version with cardinality constraints.
