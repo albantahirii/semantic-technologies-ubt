@@ -104,7 +104,7 @@ PART5_INFERENCES: tuple[
     ),
     (
         "Q4b sub-property + range",
-        (DATA.ArianTefta, UNI.worksAt, DATA.FacultyOfComputing),
+        (DATA.EliraVenhari, UNI.studiesAt, DATA.FacultyOfComputing),
         (DATA.FacultyOfComputing, RDF.type, UNI.Organization),
         True,
     ),
