@@ -2,7 +2,7 @@
 as JSON-LD and RDF/XML into output/.
 
 Usage (from any directory):
-    python week-01-rdf-programming-languages/scripts/rdf_tools.py
+    python week-01/scripts/rdf_tools.py
 """
 
 from pathlib import Path

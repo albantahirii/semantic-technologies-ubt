@@ -9,7 +9,7 @@ extend. New weeks follow them without exception.
 semantic-technologies-ubt/
 ├── README.md                 # Course overview and week index
 ├── docs/                     # Repository-wide documentation (this file, course map)
-├── week-NN-<topic>/          # One self-contained folder per week
+├── week-NN/                  # One self-contained folder per week
 ├── requirements.txt          # Runtime dependencies shared by all weeks
 ├── requirements-dev.txt      # Development tools (linter)
 ├── pyproject.toml            # Shared code-style configuration
@@ -23,8 +23,9 @@ added to the root file.
 
 ## 2. Week folders
 
-**Naming:** `week-NN-<topic>`, where `NN` is the two-digit week number and
-`<topic>` is a short kebab-case description, e.g. `week-02-rdfs-university-model`.
+**Naming:** `week-NN`, where `NN` is the two-digit week number, e.g. `week-02`.
+The folder name stays short; the week's topic goes in the title of its `README.md`
+and in the week index of the root `README.md`.
 
 **Layout:** every week uses the same sub-folders. Create only the ones the week
 needs.
@@ -89,7 +90,7 @@ its header comment that its data is fictional.
 ## 7. Diagrams
 
 All diagrams share one blueprint-style identity and are stored as **SVG** in
-`docs/assets/` (repository level) or `week-NN-*/docs/assets/` (week level).
+`docs/assets/` (repository level) or `week-NN/docs/assets/` (week level).
 SVG is versionable, scales cleanly and renders on GitHub and in VS Code.
 
 | Element | Specification |
@@ -106,7 +107,7 @@ harder to follow in text. No decorative images.
 
 ## 8. Adding a new week
 
-1. Create `week-NN-<topic>/` with the layout from section 2.
+1. Create `week-NN/` with the layout from section 2.
 2. Write the week's `README.md` (objective, concepts, files, how to run, results)
    and `docs/report.md`.
 3. Add any new dependency to the root `requirements.txt`.

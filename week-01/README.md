@@ -37,7 +37,7 @@ institutional data.
 ## Files
 
 ```
-week-01-rdf-programming-languages/
+week-01/
 ├── data/
 │   └── mydata.ttl            # The RDF graph (deliverable)
 ├── scripts/
@@ -57,11 +57,11 @@ From the repository root, with the shared environment set up (see the
 
 ```bash
 # Quick check from the lecture slide: number of triples
-python -c "import rdflib; print(len(rdflib.Graph().parse('week-01-rdf-programming-languages/data/mydata.ttl')))"
+python -c "import rdflib; print(len(rdflib.Graph().parse('week-01/data/mydata.ttl')))"
 # -> 43
 
 # Parse, summarise, and write JSON-LD + RDF/XML to output/
-python week-01-rdf-programming-languages/scripts/rdf_tools.py
+python week-01/scripts/rdf_tools.py
 ```
 
 In VS Code: **Run Task → Week 01 · Parse and serialise RDF**.

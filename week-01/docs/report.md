@@ -36,11 +36,11 @@ Nga rrënja e repository-t, pas instalimit të mjedisit (shih `README.md` kryeso
 
 ```bash
 # Kontrolli nga slide-i
-python -c "import rdflib; g=rdflib.Graph().parse('week-01-rdf-programming-languages/data/mydata.ttl'); print(len(g))"
+python -c "import rdflib; g=rdflib.Graph().parse('week-01/data/mydata.ttl'); print(len(g))"
 # -> 43
 
 # Parsimi + serializimi në JSON-LD dhe RDF/XML
-python week-01-rdf-programming-languages/scripts/rdf_tools.py
+python week-01/scripts/rdf_tools.py
 ```
 
 Rezultati:

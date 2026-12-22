@@ -53,7 +53,7 @@
   <rect class="card" x="48" y="150" width="420" height="330"/>
   <text class="week" x="68" y="178">WEEK 01</text>
   <text class="head" x="68" y="204">RDF · THE DATA MODEL</text>
-  <text class="folder" x="68" y="224">week-01-rdf-programming-languages/</text>
+  <text class="folder" x="68" y="224">week-01/</text>
   <line class="rule" x1="48" y1="240" x2="468" y2="240"/>
   <text class="section" x="68" y="264">CONCEPTS</text>
   <text class="item" x="68" y="288">· triples: subject → predicate → object</text>
@@ -70,7 +70,7 @@
   <rect class="card" x="540" y="150" width="420" height="330"/>
   <text class="week" x="560" y="178">WEEK 02</text>
   <text class="head" x="560" y="204">RDFS · THE SCHEMA LAYER</text>
-  <text class="folder" x="560" y="224">week-02-rdfs-university-model/</text>
+  <text class="folder" x="560" y="224">week-02/</text>
   <line class="rule" x1="540" y1="240" x2="960" y2="240"/>
   <text class="section" x="560" y="264">CONCEPTS</text>
   <text class="item" x="560" y="288">· classes and rdfs:subClassOf</text>

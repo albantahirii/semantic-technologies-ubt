@@ -18,7 +18,7 @@
       "type": "shell",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
-      "args": ["week-01-rdf-programming-languages/scripts/rdf_tools.py"],
+      "args": ["week-01/scripts/rdf_tools.py"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
@@ -28,7 +28,7 @@
       "type": "shell",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
-      "args": ["week-02-rdfs-university-model/scripts/validate.py"],
+      "args": ["week-02/scripts/validate.py"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
@@ -38,7 +38,7 @@
       "type": "shell",
       "command": "${workspaceFolder}/.venv/bin/python",
       "windows": { "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe" },
-      "args": ["week-02-rdfs-university-model/scripts/validate.py", "--show-inferences"],
+      "args": ["week-02/scripts/validate.py", "--show-inferences"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },

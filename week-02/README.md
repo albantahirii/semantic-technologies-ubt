@@ -59,7 +59,7 @@ specific class and property is used directly. The general terms (`uni:Person`,
 ## Files
 
 ```
-week-02-rdfs-university-model/
+week-02/
 ├── ontology/
 │   └── university-schema.ttl         # Part 4 – RDFS vocabulary (TBox)
 ├── data/
@@ -79,8 +79,8 @@ From the repository root, with the shared environment set up (see the
 [root README](../README.md#getting-started)):
 
 ```bash
-python week-02-rdfs-university-model/scripts/validate.py                    # all checks
-python week-02-rdfs-university-model/scripts/validate.py --show-inferences  # plus RDFS inferences
+python week-02/scripts/validate.py                    # all checks
+python week-02/scripts/validate.py --show-inferences  # plus RDFS inferences
 ```
 
 In VS Code: **Run Task → Week 02 · Validate RDFS model**.

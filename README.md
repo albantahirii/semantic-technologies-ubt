@@ -12,8 +12,8 @@ schemas and beyond.
 
 | Week | Topic | Assignment | Key concepts | Status |
 |------|-------|------------|--------------|--------|
-| [01](week-01-rdf-programming-languages/) | RDF — a first knowledge graph | L2 RDF hands-on | Triples, prefixes, typed and language-tagged literals, Turtle → JSON-LD / RDF/XML | Done |
-| [02](week-02-rdfs-university-model/) | RDFS — a university semantic model | Detyra 2 (Parts 1–5) + L03_RDF bonus | Classes, `subClassOf`, domain/range, `subPropertyOf`, TBox vs ABox, inference | Done |
+| [01](week-01/) | RDF — a first knowledge graph | L2 RDF hands-on | Triples, prefixes, typed and language-tagged literals, Turtle → JSON-LD / RDF/XML | Done |
+| [02](week-02/) | RDFS — a university semantic model | Detyra 2 (Parts 1–5) + L03_RDF bonus | Classes, `subClassOf`, domain/range, `subPropertyOf`, TBox vs ABox, inference | Done |
 
 Each week folder has its own `README.md` (objective, implementation, how to run,
 results) and a `docs/report.md` with the academic write-up in Albanian.
@@ -26,10 +26,10 @@ semantic-technologies-ubt/
 ├── docs/
 │   ├── conventions.md                 # Layout, naming, Turtle/Python style, data policy
 │   └── assets/course-map.svg
-├── week-01-rdf-programming-languages/
+├── week-01/
 │   ├── README.md
 │   ├── data/          scripts/          output/          docs/
-├── week-02-rdfs-university-model/
+├── week-02/
 │   ├── README.md
 │   ├── ontology/      data/             scripts/         docs/
 ├── requirements.txt                   # Runtime dependencies (rdflib, owlrl)
@@ -62,9 +62,9 @@ All commands run from the repository root.
 
 | Week | Command | What it does |
 |------|---------|--------------|
-| 01 | `python week-01-rdf-programming-languages/scripts/rdf_tools.py` | Parses the graph, prints a summary, writes JSON-LD and RDF/XML |
-| 02 | `python week-02-rdfs-university-model/scripts/validate.py` | Validates the RDFS model and data against all requirements |
-| 02 | `python week-02-rdfs-university-model/scripts/validate.py --show-inferences` | Also lists the triples an RDFS reasoner infers |
+| 01 | `python week-01/scripts/rdf_tools.py` | Parses the graph, prints a summary, writes JSON-LD and RDF/XML |
+| 02 | `python week-02/scripts/validate.py` | Validates the RDFS model and data against all requirements |
+| 02 | `python week-02/scripts/validate.py --show-inferences` | Also lists the triples an RDFS reasoner infers |
 | all | `ruff check . && ruff format --check .` | Checks code style |
 
 ### In VS Code
